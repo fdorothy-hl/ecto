@@ -55,6 +55,8 @@ defmodule Ecto.Repo.Schema do
     {on_conflict, conflict_cast_params} = on_conflict(on_conflict, conflict_target, schema_meta, counter, adapter)
     opts = Keyword.put(opts, :cast_params, placeholder_cast_params ++ row_cast_params ++ conflict_cast_params)
 
+    Ecto.Repo.LoadSimulator.maybe_delay()
+
     {count, rows_or_query} =
       adapter.insert_all(adapter_meta, schema_meta, header, rows_or_query, on_conflict, return_sources, placeholder_dump_params, opts)
 
@@ -772,6 +774,8 @@ defmodule Ecto.Repo.Schema do
   end
 
   defp apply(user_changeset, adapter, action, args) do
+    Ecto.Repo.LoadSimulator.maybe_delay()
+
     case apply(adapter, action, args) do
       {:ok, values} ->
         {:ok, values}

@@ -214,6 +214,7 @@ defmodule Ecto.Repo.Queryable do
       Planner.query(query, operation, cache, adapter, 0)
 
     opts = [cast_params: cast_params] ++ opts
+    Ecto.Repo.LoadSimulator.maybe_delay()
 
     case query_meta do
       %{select: nil} ->
